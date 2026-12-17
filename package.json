@@ -36,12 +36,12 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/ui": "^5.1.2",
     "playwright": "^1.65.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "vitest": "^5.0.0",
-    "wrangler": "4.171.1"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "sharp": "0.35.5",
