@@ -33,7 +33,15 @@ describe('project listings', () => {
 
   it('contains only site-owned presentation choices', () => {
     for (const listing of projectListings) {
-      expect(Object.keys(listing).sort()).toEqual(['artifact', 'meta', 'repository']);
+      const { destination, ...entry } = listing;
+      expect(Object.keys(entry).sort()).toEqual(['artifact', 'meta', 'repository']);
+      if (destination) {
+        const url = new URL(destination.url);
+        expect(url.protocol).toBe('https:');
+        expect(url.username + url.password).toBe('');
+        expect(url.hostname).not.toBe('github.com');
+        expect(destination.label.trim()).not.toBe('');
+      }
       expect(listing.repository).toMatch(/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9._-]+$/);
       expect(Object.values(PROJECT_ARTIFACT)).toContain(listing.artifact);
       expect(Object.values(PROJECT_META_SOURCE)).toContain(listing.meta.source);

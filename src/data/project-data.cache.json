@@ -1,62 +1,62 @@
 {
-  "j-256/stowplan": {
-    "value": "v1.2.9",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "stowplan",
-    "owner": "j-256",
-    "description": "Track and reorganize physical inventory, with offline use, shared workspaces, bulk editing, and explainable move plans.",
-    "url": "https://github.com/j-256/stowplan",
-    "coverWidth": 5760,
-    "coverHeight": 3840,
-    "coverSha256": "17e982bfe3f1c2decba942e25bc79dc701fe6cbe3ebbc89803c6010a4e6c629f"
-  },
-  "j-256/reorg": {
-    "value": "v1.6.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "reorg",
-    "owner": "j-256",
-    "description": "Plan directory reorganizations yourself or with AI agents in a shared browser workspace, then safely apply changes with generated undo scripts.",
-    "url": "https://github.com/j-256/reorg",
-    "coverWidth": 5120,
-    "coverHeight": 3200,
-    "coverSha256": "6147f79ef7dbcc83cd2ced80351c4230a6006f767b4ba6878116efb58f967f4f"
-  },
-  "j-256/cloudflare-fleet": {
-    "value": "v0.2.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "cloudflare-fleet",
-    "owner": "j-256",
-    "description": "Audit Cloudflare zones, detect configuration drift, and review changes through a shared dashboard, CLI, and MCP server.",
-    "url": "https://github.com/j-256/cloudflare-fleet",
-    "coverWidth": 5760,
-    "coverHeight": 4000,
-    "coverSha256": "5038711eecc1e65221c98ab52e23007cfee67e890be096c059f91977defcd841"
-  },
-  "j-256/maintainer-hq": {
-    "value": "2026-11-16",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "maintainer-hq",
-    "owner": "j-256",
-    "description": "Self-hosted workspace for projects, repositories, monitoring, and provider configuration, with reviewed operations and an audit trail.",
-    "url": "https://github.com/j-256/maintainer-hq",
-    "coverWidth": 5760,
-    "coverHeight": 4000,
-    "coverSha256": "d446da1e7aea966e4fc81365bbb429650c5585f79ba6c2145b4df735e8178906"
-  },
   "j-256/guildcontrol": {
-    "value": "v2.3.9",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "v3.0.6",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "guildcontrol",
     "owner": "j-256",
     "description": "Search and administer Discord through MCP, with explicit access scopes and reviewed changes.",
     "url": "https://github.com/j-256/guildcontrol",
     "coverWidth": 5760,
     "coverHeight": 4000,
-    "coverSha256": "30c389f7d92d1d283e62fa4fcc2fe99c234ab44539aa9708e570e7b560f84b5e"
+    "coverSha256": "a84a590005303874ee1efb6d8e76c5d2b906a00e95c130e3db7561d1b9c99e41"
+  },
+  "j-256/crykit": {
+    "value": "2026-12-21",
+    "fetchedAt": "2026-12-21T02:35:59.467Z",
+    "name": "crykit",
+    "owner": "j-256",
+    "description": "A fan-made toolkit for Crystal Project. Plan builds, track progress, explore reference data and the world map, and edit mods and game saves in your browser.",
+    "url": "https://github.com/j-256/crykit",
+    "coverWidth": 5760,
+    "coverHeight": 4480,
+    "coverSha256": "b6ea802c320e4b5472e34e17ba345822741d67e226de74dfbda2ecccc12f4da9"
+  },
+  "j-256/maintainer-hq": {
+    "value": "2026-12-20",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
+    "name": "maintainer-hq",
+    "owner": "j-256",
+    "description": "Self-hosted workspace for projects, repositories, monitoring, and provider configuration, with reviewed operations and an audit trail.",
+    "url": "https://github.com/j-256/maintainer-hq",
+    "coverWidth": 5760,
+    "coverHeight": 4000,
+    "coverSha256": "f1f56f4c712b4df99d5ed04bc0ce9e9b39af79711af1f982258025bd6dae089b"
+  },
+  "j-256/stowplan": {
+    "value": "v1.2.9",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
+    "name": "stowplan",
+    "owner": "j-256",
+    "description": "Track and reorganize physical inventory, with offline use, shared workspaces, bulk editing, and explainable move plans.",
+    "url": "https://github.com/j-256/stowplan",
+    "coverWidth": 5760,
+    "coverHeight": 3840,
+    "coverSha256": "22d5f5c6e65f249dc78b73de3d990173ce5527c97f3275a3a891566961e3caae"
+  },
+  "j-256/cloudflare-fleet": {
+    "value": "v0.2.1",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
+    "name": "cloudflare-fleet",
+    "owner": "j-256",
+    "description": "Audit Cloudflare zones, detect configuration drift, and review changes through a shared dashboard, CLI, and MCP server.",
+    "url": "https://github.com/j-256/cloudflare-fleet",
+    "coverWidth": 5760,
+    "coverHeight": 4000,
+    "coverSha256": "5f35fe945db7c06d05d5afdba22fbcdf4d73bbb692404ba0395f4e047956a6b1"
   },
   "j-256/sh": {
-    "value": "2026-11-13",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "2026-12-11",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "sh",
     "owner": "j-256",
     "description": "Documented shell tools for debugging, DNS, files, and everyday automation, runnable without installation.",
@@ -65,31 +65,53 @@
     "coverHeight": 3840,
     "coverSha256": "6c07c41682fca38fb5925e93835fd2cfb7b88efae89a407ea9cc4bbb4cb49d44"
   },
+  "j-256/qlomni": {
+    "value": "v1.15.0",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
+    "name": "qlomni",
+    "owner": "j-256",
+    "description": "Preview scripts, dotfiles, configuration files, and unfamiliar text formats with macOS Quick Look.",
+    "url": "https://github.com/j-256/qlomni",
+    "coverWidth": 1600,
+    "coverHeight": 1328,
+    "coverSha256": "28d32decb97a025874be2cd3ab07ad797555a6ff7527dfc6520e397aa18b6390"
+  },
   "j-256/hookrelay": {
     "value": "v1.5.0",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "hookrelay",
     "owner": "j-256",
     "description": "Route webhooks and email to push, chat, or signed webhooks, with queued delivery, retries, and an event dashboard.",
     "url": "https://github.com/j-256/hookrelay",
     "coverWidth": 6400,
     "coverHeight": 4000,
-    "coverSha256": "0aef60848afcfc03625a1300659b7b483bb406865616f4a599a20d1f07aa7904"
+    "coverSha256": "54565bf66c960d9864f2e59ec2f99e9a8beaaf51877565a4c811debc7ebcbaca"
+  },
+  "j-256/reorg": {
+    "value": "v1.6.1",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
+    "name": "reorg",
+    "owner": "j-256",
+    "description": "Plan directory reorganizations yourself or with AI agents in a shared browser workspace, then safely apply changes with generated undo scripts.",
+    "url": "https://github.com/j-256/reorg",
+    "coverWidth": 5120,
+    "coverHeight": 3200,
+    "coverSha256": "d14707b3208132dea9aef4ac7f3baaff10500e7d9a6cf7d4d9c28d23c1f1c3e9"
   },
   "j-256/stream-eval": {
     "value": "v0.3.0",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "stream-eval",
     "owner": "j-256",
     "description": "Test Agent Skills across Claude Code, Codex, and OpenCode with repeatable fixtures, output checks, and a live run dashboard.",
     "url": "https://github.com/j-256/stream-eval",
     "coverWidth": 6400,
     "coverHeight": 4000,
-    "coverSha256": "de79b7578701547dc9bcdef063beb5a146608647c6cdc2f34f5bcc5c30414ff9"
+    "coverSha256": "045196ea1e4d4c639a220dc017c5c6eb3c2a53324b7ace96bd3bd4b0a106350e"
   },
   "j-256/agent-skills": {
     "value": "v0.1.3",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "agent-skills",
     "owner": "j-256",
     "description": "Portable agent skills and plugins for Salesforce API investigation, narrated shell demonstrations, and GitHub contributions.",
@@ -98,31 +120,20 @@
     "coverHeight": 4000,
     "coverSha256": "cb25afa356f1cca1be0adfbdb4619015c075860b0930252bd426bcfabc722f9d"
   },
-  "j-256/qlomni": {
-    "value": "v1.15.0",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "qlomni",
-    "owner": "j-256",
-    "description": "Preview scripts, dotfiles, configuration files, and unfamiliar text formats with macOS Quick Look.",
-    "url": "https://github.com/j-256/qlomni",
-    "coverWidth": 4400,
-    "coverHeight": 2768,
-    "coverSha256": "960b8bc3d01932463136984a75dc3f524e35b739d1f0eb59420e5dfea78de3d8"
-  },
   "j-256/endpoint-monitor": {
     "value": "v0.3.0",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "endpoint-monitor",
     "owner": "j-256",
     "description": "Monitor public HTTP endpoints, track incidents and recoveries, and send signed alerts through Hookrelay.",
     "url": "https://github.com/j-256/endpoint-monitor",
     "coverWidth": 5760,
     "coverHeight": 4000,
-    "coverSha256": "66c9e8b2aa34d450ef93d99cde9f3a26f5279aa79983d0fa0db7bc4def70d5b3"
+    "coverSha256": "d0b424ccb1274c727ce1a3729f61ab223e0a8d9e26610c16ea7b3616f1fc0a1e"
   },
   "j-256/d1-r2-starter-factory": {
     "value": "v0.3.2",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "d1-r2-starter-factory",
     "owner": "j-256",
     "description": "Generate synchronized starters for ChatGPT Sites and Cloudflare Workers, with searchable document metadata in D1 and file storage in R2.",
@@ -133,29 +144,29 @@
   },
   "j-256/git-crypt-vscode": {
     "value": "v3.0.3",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "git-crypt-vscode",
     "owner": "j-256",
     "description": "Visual Studio Code extension that makes git-crypt repositories work in the Source Control panel.",
     "url": "https://github.com/j-256/git-crypt-vscode",
     "coverWidth": 5760,
     "coverHeight": 3600,
-    "coverSha256": "a3411de2fbf358e0d70812bef638e50225227645d0b60ce7c07f0fd46831615d"
+    "coverSha256": "b5375012a5be972b134c7eabfbf039f7972475414be9dcf25eaa2042a794dc55"
   },
   "j-256/p12-generator": {
     "value": "v1.0.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "p12-generator",
     "owner": "j-256",
     "description": "Generate Salesforce B2C Commerce Staging code-upload client certificates as .p12 files entirely in the browser.",
     "url": "https://github.com/j-256/p12-generator",
     "coverWidth": 5120,
     "coverHeight": 3212,
-    "coverSha256": "ce2df9f0925cb0616bf717a9fa8ecc35cc8d500283b15d3d1ad68e5a541184ab"
+    "coverSha256": "62ebd7909ff230844fc35ec13c814d058f83deae0ad86c5b9af8c86a1083620f"
   },
   "j-256/bm_keyvalidator": {
     "value": "v1.0.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "bm_keyvalidator",
     "owner": "j-256",
     "description": "Verify matching private and public keys in Salesforce B2C Commerce Business Manager, including keys used for DKIM.",
@@ -165,30 +176,30 @@
     "coverSha256": "fe3577013aa7ec4cfad0051d3f1d5579ea593041adb746d4b54e92f9152ed552"
   },
   "j-256/querypatch": {
-    "value": "2026-11-16",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "2026-12-20",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "querypatch",
     "owner": "j-256",
     "description": "Add, replace, or remove URL query parameters in Chrome using ordered rules, with a local tester that explains each match.",
     "url": "https://github.com/j-256/querypatch",
     "coverWidth": 1760,
     "coverHeight": 2480,
-    "coverSha256": "54f7a0ec572953f90a2a3e1edbd68425a606b369232ae47a2291bcfda87b9eb2"
+    "coverSha256": "5a462f080837251553989e068f8867cc374c62c4323fab9d90794bb34dd7564c"
   },
   "j-256/persistent-clicker": {
     "value": "v1.0.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "persistent-clicker",
     "owner": "j-256",
     "description": "Per-tab Chrome interval clicker that survives page navigation.",
     "url": "https://github.com/j-256/persistent-clicker",
     "coverWidth": 3600,
     "coverHeight": 3608,
-    "coverSha256": "14fe1c62d875628e345a4ee6a4f78b91cde822ec04a704c78afdcfab8abe7d57"
+    "coverSha256": "b6733367a37aeb8c288250b13b79b659ab5718a87cc9620ac0b326c2ebb0413b"
   },
   "j-256/timestamp-only": {
     "value": "v0.1.0",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "timestamp-only",
     "owner": "j-256",
     "description": "Automatically rename new macOS screenshots to clean timestamp filenames, with local processing and collision protection.",
@@ -199,29 +210,29 @@
   },
   "j-256/rover-dumper": {
     "value": "v1.1.1",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "rover-dumper",
     "owner": "j-256",
     "description": "Download your pet's Rover photos at full quality in one ZIP, using a bookmarklet in your existing browser session.",
     "url": "https://github.com/j-256/rover-dumper",
     "coverWidth": 2176,
     "coverHeight": 1568,
-    "coverSha256": "db9a4e1b4225d2decb33d217bb6a7ea1a90f2cd3a242be7f3ec76a2cd84b51fd"
+    "coverSha256": "755d49278f52223e837bea15c456ea08ec4649c7ddee66b14ca91f6c6136339a"
   },
   "j-256/binary-watch-face": {
-    "value": "2026-11-16",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "2026-12-20",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "binary-watch-face",
     "owner": "j-256",
     "description": "Configurable binary watch face for Wear OS, with complications and always-on display. Available as a beta.",
     "url": "https://github.com/j-256/binary-watch-face",
     "coverWidth": 454,
     "coverHeight": 454,
-    "coverSha256": "60ebde5e9ee0a668197b352b3d7d67d2b25716d360b08bd8511e226d44f5aa73"
+    "coverSha256": "a80cb91a41208ee1dc0c5c59d1746d2980ea1113b60e5d85674a519a072aaea2"
   },
   "j-256/plugin_rootfile": {
     "value": "2026-09-23",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "plugin_rootfile",
     "owner": "j-256",
     "description": "B2C Commerce cartridge for serving static text at root and custom paths, including service workers and .well-known resources.",
@@ -231,36 +242,25 @@
     "coverSha256": "8fb25d77dd0f9db25110132fb4ab7c39c4bba2e46498322be1664f0ca8357230"
   },
   "j-256/pwa-kit-extensibility": {
-    "value": "2026-11-16",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "2026-12-20",
+    "fetchedAt": "2026-12-20T23:38:13.238Z",
     "name": "pwa-kit-extensibility",
     "owner": "j-256",
-    "description": "Reference B2C Commerce storefront extending the Retail React App with custom routing, server rendering integrations, and translations.",
+    "description": "Salesforce B2C Commerce reference storefront built with PWA Kit Template Extensibility, extending the Retail React App through overrides.",
     "url": "https://github.com/j-256/pwa-kit-extensibility",
     "coverWidth": 5760,
     "coverHeight": 4000,
-    "coverSha256": "f38584f0b312ffa9db56ab9c95afae0d19778dc8e6e7322388660771e94c420c"
-  },
-  "Strange-Lasers/strangelasers.com": {
-    "value": "2026-11-09",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
-    "name": "strangelasers.com",
-    "owner": "Strange-Lasers",
-    "description": "Strange Lasers' public website, with an animated SVG and WebGL identity and team profiles.",
-    "url": "https://github.com/Strange-Lasers/strangelasers.com",
-    "coverWidth": 5760,
-    "coverHeight": 4000,
-    "coverSha256": "16926991ab0e50365345db6588b50b60466e6c76db6bf097798ec7b112c25907"
+    "coverSha256": "ec545e28ae68762aa4f74c1c97a30f5fabf16918d108c883a7f123d5c9c9ef81"
   },
   "j-256/site": {
-    "value": "2026-11-16",
-    "fetchedAt": "2026-11-16T16:52:26.284Z",
+    "value": "2026-12-20",
+    "fetchedAt": "2026-12-20T23:22:47.517Z",
     "name": "site",
     "owner": "j-256",
     "description": "Terminal-style Astro portfolio with live GitHub project metadata and cover previews.",
     "url": "https://github.com/j-256/site",
     "coverWidth": 5760,
     "coverHeight": 4000,
-    "coverSha256": "0f4ce099ea5c31c86c56a5122a918a5e87b812d8cbcdc506be2edf292f59c65c"
+    "coverSha256": "8b46e31bfa3636821d35b33a9aa7dd6dea515801619ef1a8e809be64ff27d2dc"
   }
 }

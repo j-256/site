@@ -1,6 +1,11 @@
 import { chromium } from 'playwright';
 
 const SITE_URL = process.env.SITE_URL ?? 'http://localhost:4321';
+const FEATURED_DESTINATIONS = [
+  ['guildcontrol', 'tour', 'https://docs.guildcontrol.lasers.app/generated/contract-explorer#tour'],
+  ['crykit', 'map', 'https://crykit.lasers.app/#/map/base/630'],
+  ['stowplan', 'demo', 'https://stowplan.lasers.app/demo'],
+];
 const browser = await chromium.launch();
 let failures = 0;
 
@@ -30,6 +35,19 @@ report('preview dwell balances intent and response', previewDelay >= 400 && prev
 report('preview hotspot is narrower than the click target', Boolean(rowBefore && triggerBefore && triggerBefore.width < rowBefore.width));
 report('preview image starts unloaded', (await previewImage.getAttribute('src')) === null);
 report('preview starts hidden', (await preview.getAttribute('data-visible')) === null);
+for (const [project, label, url] of FEATURED_DESTINATIONS) {
+  const row = desktopPage.locator('.initial-projects .project-row').filter({
+    has: desktopPage.locator(`[data-project-preview-link][href="https://github.com/j-256/${project}"]`),
+  });
+  const action = row.getByRole('link', { name: `Open ${project} ${label}`, exact: true });
+  report(
+    `${project} offers its [${label}] beside the repository and preview`,
+    (await action.count()) === 1 &&
+      (await action.innerText()) === `[${label}]` &&
+      (await action.getAttribute('href')) === url &&
+      await row.locator('[data-project-viewer-open]').isVisible()
+  );
+}
 
 await firstAnnotation.hover();
 await desktopPage.waitForTimeout(previewDelay + 50);
@@ -54,7 +72,8 @@ report('cancelled dwell leaves cover unloaded', (await previewImage.getAttribute
 await firstTrigger.hover();
 await previewImage.waitFor({ state: 'visible' });
 report('completed progress shows preview', (await preview.getAttribute('data-visible')) === '');
-report('hover loads the selected cover', (await previewImage.getAttribute('src'))?.includes('/project-assets/j-256/stowplan/cover.png') === true);
+const repositoryPath = await firstLink.evaluate(link => new URL(link.href).pathname);
+report('hover loads the selected cover', (await previewImage.getAttribute('src')) === `/project-assets${repositoryPath}/cover.png`);
 report('preview does not intercept the pointer', await preview.evaluate(element => getComputedStyle(element).pointerEvents === 'none'));
 
 const rowAfter = await firstLink.boundingBox();
@@ -84,6 +103,14 @@ report('pointer focus does not pin preview open', (await preview.getAttribute('d
 await desktopPage.keyboard.press('Tab');
 report('keyboard navigation reaches the screenshot button', await desktopPage.locator('[data-project-viewer-open]').first().evaluate(element => document.activeElement === element));
 await desktopPage.keyboard.press('Tab');
+const firstDestination = desktopPage.locator('.initial-projects .project-row').first().locator('.project-destination');
+if (await firstDestination.count()) {
+  report('keyboard navigation reaches the direct link', await firstDestination.evaluate(link => document.activeElement === link));
+  await firstDestination.hover();
+  await desktopPage.waitForTimeout(previewDelay + 50);
+  report('the direct link does not trigger a preview', (await preview.getAttribute('data-visible')) === null);
+  await desktopPage.keyboard.press('Tab');
+}
 report('keyboard navigation reaches the next entry', await secondLink.evaluate(element => document.activeElement === element));
 await desktopPage.waitForTimeout(Math.floor(previewDelay / 2));
 report('keyboard focus charges before previewing', (await secondLink.getAttribute('data-preview-pending')) === '');
@@ -143,6 +170,9 @@ report('mobile does not advertise hover', !(await mobilePage.evaluate(() => matc
 report('mobile leaves hover preview hidden', await mobilePreview.evaluate(element => getComputedStyle(element).display === 'none'));
 report('mobile leaves cover unloaded until requested', (await mobileImage.getAttribute('src')) === null);
 report('mobile offers an explicit preview control', await mobilePage.locator('[data-project-viewer-open]').first().isVisible());
+report('direct links have usable touch targets', await mobilePage.locator('.initial-projects .project-destination').evaluateAll(links =>
+  links.length > 0 && links.every(link => link.offsetHeight >= 44 && link.offsetWidth >= 44)
+));
 report('mobile does not charge a hover preview', (await mobilePage.locator('[data-project-preview-link]').first().getAttribute('data-preview-pending')) === null);
 await mobile.close();
 

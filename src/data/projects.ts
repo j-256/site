@@ -24,22 +24,39 @@ export interface ProjectListing {
   repository: string;
   artifact: ProjectArtifact;
   meta: ProjectMetaSource;
+  destination?: { label: 'tour' | 'map' | 'demo'; url: string };
 }
 
 export const initialProjectListings: readonly ProjectListing[] = Object.freeze([
-  { repository: 'j-256/stowplan', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
-  { repository: 'j-256/reorg', artifact: PROJECT_ARTIFACT.RUNNABLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
-  { repository: 'j-256/cloudflare-fleet', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
+  {
+    repository: 'j-256/guildcontrol',
+    artifact: PROJECT_ARTIFACT.RUNNABLE,
+    meta: { source: PROJECT_META_SOURCE.RELEASE },
+    destination: { label: 'tour', url: 'https://docs.guildcontrol.lasers.app/generated/contract-explorer#tour' },
+  },
+  {
+    repository: 'j-256/crykit',
+    artifact: PROJECT_ARTIFACT.BUNDLE,
+    meta: { source: PROJECT_META_SOURCE.PUSHED },
+    destination: { label: 'map', url: 'https://crykit.lasers.app/#/map/base/630' },
+  },
   { repository: 'j-256/maintainer-hq', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
-  { repository: 'j-256/guildcontrol', artifact: PROJECT_ARTIFACT.RUNNABLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
+  {
+    repository: 'j-256/stowplan',
+    artifact: PROJECT_ARTIFACT.BUNDLE,
+    meta: { source: PROJECT_META_SOURCE.RELEASE },
+    destination: { label: 'demo', url: 'https://stowplan.lasers.app/demo' },
+  },
+  { repository: 'j-256/cloudflare-fleet', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/sh', artifact: PROJECT_ARTIFACT.RUNNABLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
 ]);
 
 export const disclosedProjectListings: readonly ProjectListing[] = Object.freeze([
+  { repository: 'j-256/qlomni', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/hookrelay', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
+  { repository: 'j-256/reorg', artifact: PROJECT_ARTIFACT.RUNNABLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/stream-eval', artifact: PROJECT_ARTIFACT.RUNNABLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/agent-skills', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
-  { repository: 'j-256/qlomni', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/endpoint-monitor', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/d1-r2-starter-factory', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
   { repository: 'j-256/git-crypt-vscode', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.RELEASE } },
@@ -52,7 +69,6 @@ export const disclosedProjectListings: readonly ProjectListing[] = Object.freeze
   { repository: 'j-256/binary-watch-face', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
   { repository: 'j-256/plugin_rootfile', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
   { repository: 'j-256/pwa-kit-extensibility', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
-  { repository: 'Strange-Lasers/strangelasers.com', artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
   { repository: SITE_REPOSITORY, artifact: PROJECT_ARTIFACT.BUNDLE, meta: { source: PROJECT_META_SOURCE.PUSHED } },
 ]);
 
