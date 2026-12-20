@@ -23,6 +23,7 @@ function projectRows(listings: readonly ProjectListing[]) {
     }
     return {
       ...data,
+      destination: listing.destination,
       prefix: formatLsRow({
         perms: projectPermissions(listing.artifact),
         owner: data.owner,

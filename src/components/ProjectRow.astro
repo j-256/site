@@ -1,9 +1,12 @@
 ---
+import type { ProjectListing } from '../data/projects';
+
 interface ProjectRowData {
   prefix: string;
   name: string;
   description: string | null;
   url: string;
+  destination?: ProjectListing['destination'];
   cover: string;
   coverWidth: number;
   coverHeight: number;
@@ -29,7 +32,7 @@ const { row } = Astro.props;
     data-preview-height={row.coverHeight}
   ><span class="preview-trigger" data-project-preview-trigger><span class="prefix">{row.prefix}</span> <span class="name">{row.name}</span><span class="preview-progress" aria-hidden="true"></span></span><span class="annotation"># {row.description ?? 'View repository on GitHub'}</span></a>
   <button
-    class="preview-button"
+    class="project-action"
     type="button"
     data-project-viewer-open
     aria-label={`Preview ${row.name} screenshot`}
@@ -37,6 +40,15 @@ const { row } = Astro.props;
     aria-controls="project-viewer"
     hidden
   >[preview]</button>
+  {row.destination && (
+    <a
+      class="project-action project-destination"
+      href={row.destination.url}
+      aria-label={`Open ${row.name} ${row.destination.label}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >[{row.destination.label}]</a>
+  )}
 </li>
 
 <style>
@@ -102,12 +114,13 @@ const { row } = Astro.props;
   .row-link:focus-visible .prefix { color: var(--fg-bright); }
   .row-link:hover .annotation,
   .row-link:focus-visible .annotation { color: var(--fg); }
-  .row-link:focus-visible {
+  .row-link:focus-visible,
+  .project-action:focus-visible {
     outline: 2px solid var(--fg-bright);
     outline-offset: 2px;
   }
-  .preview-button {
-    display: none;
+  .project-action:not([hidden]) {
+    display: inline-flex;
     align-items: center;
     min-height: var(--tap-target-size);
     margin-left: 2ch;
@@ -115,14 +128,11 @@ const { row } = Astro.props;
     background: none;
     color: var(--fg-bright);
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     scroll-margin-top: var(--row-scroll-margin-top, var(--hostbar-sticky-height));
   }
-  .preview-button:not([hidden]) { display: inline-flex; }
-  .preview-button:focus-visible {
-    outline: 2px solid var(--fg-bright);
-    outline-offset: 2px;
-  }
+  .project-action:hover { text-decoration: underline; }
 </style>

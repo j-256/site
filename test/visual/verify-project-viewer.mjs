@@ -198,7 +198,9 @@ try {
   console.log('PASS  Project links still open the repository directly');
 
   let allowImage = false;
-  await mobilePage.route('**/project-assets/j-256/stowplan/cover.png', route => allowImage
+  const coverPath = await link.getAttribute('data-preview-src');
+  assert.ok(coverPath);
+  await mobilePage.route(new URL(coverPath, SITE_URL).href, route => allowImage
     ? route.continue()
     : route.fulfill({ status: 503, contentType: 'text/plain', body: 'temporary failure' }));
   await mobilePage.reload({ waitUntil: 'networkidle' });
