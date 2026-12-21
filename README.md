@@ -39,6 +39,7 @@ npm install
 npm run dev                # http://localhost:4321 (also writes public/CNAME)
 npm test                   # vitest plus the required documentation cover
 npm run test:visual        # browser checks against a running server
+npm run test:links         # check contact links in the built site
 npm run typecheck          # astro check
 npm run build              # write CNAME, fetch project data, then astro build
 npm run refresh-project-cache # refresh the committed project fallback
@@ -48,7 +49,9 @@ npm run deploy:dry-run     # validate the current dist artifact with Wrangler
 
 Install the matching browser with `npx playwright install chromium` before using the cover command. It renders the candidate production build locally at 1440x1000 CSS pixels with 4x pixel density, dark colors, and reduced motion, replaces `docs/screenshots/cover.png` with a 5760x4000 PNG, and synchronizes that image into the built site's self-preview; it does not capture or deploy the live site.
 
-Visual checks use `SITE_URL` to select the running server, defaulting to `http://localhost:4321`. The controlled mouse and ball wake comparison requires Astro's development modules and reports a skip against production builds. The interaction checks run against either server type.
+Install both browsers with `npx playwright install chromium webkit` for the visual checks. Run `npm run test:links` after `npm run build` to preview the build locally and check that contact URLs fit their rows, wrap only after slashes, and keep the arrow with the first segment. The Ubuntu pull request and release jobs run this check against the build before publication.
+
+`npm run test:visual` uses a running server at `http://localhost:4321` by default. Set `SITE_URL` to point either browser check at a running server of your choice. The controlled mouse and ball wake comparison requires Astro's development modules and reports a skip against production builds. The interaction checks run against either server type.
 
 ## Ripples
 

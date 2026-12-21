@@ -27,6 +27,7 @@
     "test": "npm run test:unit && npm run check:docs-cover",
     "test:unit": "vitest run --passWithNoTests",
     "test:watch": "vitest",
+    "test:links": "node test/visual/verify-urls.mjs",
     "test:visual": "node test/visual/run-all.mjs"
   },
   "dependencies": {
