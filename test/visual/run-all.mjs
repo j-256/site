@@ -1,7 +1,6 @@
 // Runs every layout harness in this directory against a live server and exits
-// non-zero if any of them fails. These are not vitest tests: they need a served
-// page, so vitest.config.ts's test/**/*.test.ts pattern deliberately excludes
-// them and they run only via `npm run test:visual`
+// non-zero if any of them fails. These checks need a served page, so Vitest's
+// test/**/*.test.ts pattern deliberately excludes them
 //
 // Point them at a different origin with SITE_URL, e.g. to check a production
 // build:  npm run preview & SITE_URL=http://localhost:4322 npm run test:visual

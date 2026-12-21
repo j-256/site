@@ -1,68 +1,82 @@
-// Checks that symlink targets break only at path separators, never inside a
-// hostname or slug, and that the arrow never separates from its target. Scoped
-// to .links: the project rows have their own wrapping rules, and .skip-link is
-// deliberately clipped to 1px by the visually-hidden pattern, so a page-wide
-// scrollWidth sweep flags both forever
-import { chromium } from 'playwright';
+import { preview } from 'astro';
+import { chromium, webkit } from 'playwright';
 
-const SITE_URL = process.env.SITE_URL ?? 'http://localhost:4321';
+const WIDTHS = [320, 360, 375, 384, 390, 393, 412, 414, 430, 445, 448, 600, 900, 1280];
+const HEIGHT = 844;
+const HOST = '127.0.0.1';
 
-const browser = await chromium.launch();
-const context = await browser.newContext({ viewport: { width: 360, height: 700 } });
-const page = await context.newPage();
-let failures = 0;
-
-for (const width of [320, 360, 375, 390, 412, 414, 600]) {
-  await page.setViewportSize({ width, height: 700 });
-  await page.goto(SITE_URL, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
-  const result = await page.evaluate(() => {
-    // Reconstruct real visual lines: group each character by its rect top
-    const readLines = row => {
-      const lines = new Map();
-      const walk = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walk.nextNode())) {
-        for (let i = 0; i < node.data.length; i++) {
-          const range = document.createRange();
-          range.setStart(node, i);
-          range.setEnd(node, i + 1);
-          const rect = range.getBoundingClientRect();
-          if (!rect.width && !rect.height) continue;
-          const key = Math.round(rect.top);
-          lines.set(key, (lines.get(key) ?? '') + node.data[i]);
-        }
-      }
-      return [...lines.entries()].sort((a, b) => a[0] - b[0]).map(e => e[1]);
-    };
-    const expected = Number(document.querySelector('.links')?.getAttribute('data-row-count'));
-    return {
-      expected,
-      declaredCountValid: Number.isInteger(expected) && expected > 0,
-      rows: [...document.querySelectorAll('.links .row-link')].map(row => ({
-        lines: readLines(row),
-        overflow: Math.round(row.scrollWidth - row.clientWidth),
-        arrowSplit: row.querySelector('.arrow').getClientRects().length > 1,
-      })),
-    };
-  });
-  if (!result.declaredCountValid || result.rows.length !== result.expected) {
-    failures++;
-    console.log(
-      `${String(width).padStart(4)}px  FAIL  SELECTOR-MATCHED  ` +
-        `.links .row-link=${result.rows.length} ` +
-        `(expected ${result.declaredCountValid ? result.expected : 'valid declared count'})`
-    );
+function checkLinks(width) {
+  const errors = [];
+  const root = document.documentElement;
+  if (root.clientWidth !== width) errors.push(`unexpected viewport width ${root.clientWidth}px`);
+  if (root.scrollWidth > root.clientWidth) {
+    errors.push(`page overflows by ${root.scrollWidth - root.clientWidth}px`);
   }
-  for (const row of result.rows) {
-    // A line ending in '-' means a hyphen break inside the URL
-    const hyphenBreak = row.lines.slice(0, -1).some(l => l.trimEnd().endsWith('-'));
-    const ok = row.overflow === 0 && !row.arrowSplit && !hyphenBreak;
-    if (!ok) failures++;
-    console.log(`${String(width).padStart(4)}px  ${ok ? 'PASS' : 'FAIL'}`);
-    if (!ok) row.lines.forEach(l => console.log(`        | ${l}`));
+
+  const rows = document.querySelectorAll('.links .row-link');
+  const expected = Number(document.querySelector('.links')?.dataset.rowCount);
+  if (!rows.length || rows.length !== expected) errors.push(`expected ${expected} links, found ${rows.length}`);
+
+  for (const row of rows) {
+    const url = row.getAttribute('href').replace(/^https:\/\/(www\.)?/, '');
+    if (row.scrollWidth > row.clientWidth) errors.push(`${url} overflows its row`);
+
+    // Read rendered lines independently of the markup used to suggest breaks
+    const lines = new Map();
+    const walk = document.createTreeWalker(row.querySelector('.target'), NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let node;
+    while ((node = walk.nextNode())) {
+      for (let i = 0; i < node.length; i++) {
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width && !rect.height) continue;
+        const top = Math.round(rect.top);
+        lines.set(top, (lines.get(top) ?? '') + node.data[i]);
+      }
+    }
+    const parts = [...lines.values()];
+    if (parts.join('') !== url || parts.slice(0, -1).some(line => !line.endsWith('/'))) {
+      errors.push(`invalid URL wrapping for ${url}: ${parts.join(' | ')}`);
+    }
+    const arrow = row.querySelector('.arrow').getClientRects();
+    if (arrow.length !== 1 || Math.round(arrow[0].top) !== lines.keys().next().value) {
+      errors.push(`arrow detached from ${url}`);
+    }
+  }
+  return errors;
+}
+
+async function verify(engine, url) {
+  const browser = await engine.launch();
+  try {
+    const page = await browser.newPage({ isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: HEIGHT });
+      const errors = await page.evaluate(checkLinks, width);
+      const label = `${engine.name()} ${width}px`;
+      if (errors.length) {
+        console.error(`${label} FAIL  ${errors.join(', ')}`);
+        process.exitCode = 1;
+      } else {
+        console.log(`${label} PASS`);
+      }
+    }
+  } finally {
+    await browser.close();
   }
 }
-await browser.close();
-console.log(failures === 0 ? 'ALL PASS' : `${failures} row(s) FAILED`);
-process.exit(failures === 0 ? 0 : 1);
+
+const server = process.env.SITE_URL ? null : await preview({
+  logLevel: 'silent',
+  server: { host: HOST, port: 0 },
+});
+try {
+  const url = process.env.SITE_URL || `http://${HOST}:${server.port}/`;
+  for (const engine of [chromium, webkit]) await verify(engine, url);
+} finally {
+  await server?.stop();
+}

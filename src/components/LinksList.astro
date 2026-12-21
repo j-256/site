@@ -2,29 +2,24 @@
 import { links } from '../data/links';
 import { formatSymlinkRow } from '../lib/format';
 
-// Break long targets at path separators only. Without the explicit <wbr> the
-// browser breaks inside hostnames and slugs (github.com/j- / 256), which reads
-// as a typo. Escapes first because the result is injected with set:html; the
-// only input is the hand-authored links data, never user input
-function breakableTarget(target: string): string {
-  const escaped = target
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-  return escaped.replace(/\//g, '/<wbr>');
-}
-
 const rows = links.map(l => ({
   href: l.target,
   prefix: formatSymlinkRow({ perms: l.perms, owner: l.owner }),
   name: l.name,
-  target: breakableTarget(l.target.replace(/^https:\/\/(www\.)?/, '')),
+  segments: l.target.replace(/^https:\/\/(www\.)?/, '').split(/(?<=\/)/),
 }));
 ---
 <ul class="links" aria-label="Links" data-row-count={rows.length}>
   {rows.map(row => (
     <li class="link-row">
-      <a href={row.href} class="row-link" target="_blank" rel="noopener noreferrer"><span class="prefix">{row.prefix}</span> <span class="name">{row.name}</span> <span class="arrow">-&gt;</span>&#160;<span class="target" set:html={row.target} /></a>
+      <a
+        href={row.href}
+        class="row-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      ><span class="prefix">{row.prefix}</span> <span class="name">{row.name}</span> <span class="arrow">-&gt;</span>&#160;<span class="target">{row.segments.map((segment, index) => (
+        <>{index > 0 && <wbr />}<span class="segment">{segment}</span></>
+      ))}</span></a>
     </li>
   ))}
 </ul>
@@ -49,8 +44,8 @@ const rows = links.map(l => ({
   /* Arrow is atomic and glued to its target by the nbsp in the markup, so a
      wrap never leaves a dangling '-' at the end of a line */
   .arrow { white-space: pre; }
-  /* nowrap plus the injected <wbr> means the only break points are slashes */
-  .target { white-space: nowrap; }
+  /* WebKit ignores <wbr> inside nowrap, so keep only each URL segment together */
+  .segment { white-space: nowrap; }
   .row-link:hover .prefix,
   .row-link:focus-visible .prefix { color: var(--fg-bright); }
   /* Colour alone is a weak focus signal, and the sticky header can overlap a
