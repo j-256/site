@@ -186,28 +186,6 @@
     "coverHeight": 2480,
     "coverSha256": "5a462f080837251553989e068f8867cc374c62c4323fab9d90794bb34dd7564c"
   },
-  "j-256/persistent-clicker": {
-    "value": "v1.0.1",
-    "fetchedAt": "2026-12-20T23:22:47.517Z",
-    "name": "persistent-clicker",
-    "owner": "j-256",
-    "description": "Per-tab Chrome interval clicker that survives page navigation.",
-    "url": "https://github.com/j-256/persistent-clicker",
-    "coverWidth": 3600,
-    "coverHeight": 3608,
-    "coverSha256": "b6733367a37aeb8c288250b13b79b659ab5718a87cc9620ac0b326c2ebb0413b"
-  },
-  "j-256/timestamp-only": {
-    "value": "v0.1.0",
-    "fetchedAt": "2026-12-20T23:22:47.517Z",
-    "name": "timestamp-only",
-    "owner": "j-256",
-    "description": "Automatically rename new macOS screenshots to clean timestamp filenames, with local processing and collision protection.",
-    "url": "https://github.com/j-256/timestamp-only",
-    "coverWidth": 2400,
-    "coverHeight": 2832,
-    "coverSha256": "d8a500abadc1f3500b411f35bb1a1a176477544a4e7a5f18acf018dd42394466"
-  },
   "j-256/rover-dumper": {
     "value": "v1.1.1",
     "fetchedAt": "2026-12-20T23:22:47.517Z",
