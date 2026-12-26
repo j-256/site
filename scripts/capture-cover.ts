@@ -7,7 +7,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 
-import { SITE_REPOSITORY } from '../src/data/projects';
+import { projectListings, SITE_REPOSITORY } from '../src/data/projects';
+import snapshot from '../src/data/project-data.cache.json' with { type: 'json' };
+import { formatLsRow } from '../src/lib/format';
+import type { ProjectData } from '../src/lib/project-data-store';
+import { projectPermissions } from '../src/lib/project-listing';
 import {
   PROJECT_RELEASE_MANIFEST_PATH,
   assertProjectCoverImage,
@@ -155,6 +159,19 @@ export function verifyBrowserExecutable(executablePath: string): void {
   }
 }
 
+export function coverRows(data: ProjectData = snapshot) {
+  return projectListings.map(({ repository, artifact }) => {
+    const entry = data[repository];
+    if (!entry) throw new Error(`Missing snapshot for ${repository}. Run npm run refresh-project-cache`);
+    return {
+      asset: `/${projectCoverAssetPath(repository)}`,
+      name: entry.name,
+      prefix: formatLsRow({ perms: projectPermissions(artifact), owner: entry.owner, meta: entry.value }),
+      annotation: `# ${entry.description ?? 'View repository on GitHub'}`,
+    };
+  });
+}
+
 async function captureCover(): Promise<void> {
   verifyBrowserExecutable(chromium.executablePath());
   runBuild();
@@ -189,7 +206,22 @@ async function captureCover(): Promise<void> {
       throw new Error(`preview returned HTTP ${response?.status() ?? 'unknown'}`);
     }
 
-    const state = await page.evaluate(async () => {
+    // Freeze repository metadata only in the preview tab, leaving the deployed build live
+    const state = await page.evaluate(async rows => {
+      const links = document.querySelectorAll('[data-project-preview-link]');
+      if (links.length !== rows.length) throw new Error('Unexpected project inventory');
+      rows.forEach((row, index) => {
+        const link = links[index];
+        const prefix = link.querySelector('.prefix');
+        const name = link.querySelector('.name');
+        const annotation = link.querySelector('.annotation');
+        if (!prefix || !name || !annotation || link.getAttribute('data-preview-src') !== row.asset) {
+          throw new Error(`Unexpected project row for ${row.name}`);
+        }
+        prefix.textContent = row.prefix;
+        name.textContent = row.name;
+        annotation.textContent = row.annotation;
+      });
       await document.fonts.ready;
       const overlay = document.querySelector(
         '[data-nextjs-dialog], .vite-error-overlay, #webpack-dev-server-client-overlay'
@@ -205,7 +237,7 @@ async function captureCover(): Promise<void> {
         scrollX: window.scrollX,
         scrollY: window.scrollY,
       };
-    });
+    }, coverRows());
     if (!state.bodyHasContent || !state.hasBoot || !state.hasProjects) {
       throw new Error('preview did not render the expected page content');
     }

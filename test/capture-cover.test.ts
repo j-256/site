@@ -1,3 +1,6 @@
+import { projectListings } from '../src/data/projects';
+import data from '../src/data/project-data.cache.json' with { type: 'json' };
+import type { ProjectData } from '../src/lib/project-data-store';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -5,9 +8,12 @@ import {
   CAPTURE_VIEWPORT,
   EXIT_STATUS,
   captureHelp,
+  coverRows,
   parseCaptureArguments,
   verifyBrowserExecutable,
 } from '../scripts/capture-cover';
+
+const snapshot: ProjectData = data;
 
 describe('parseCaptureArguments', () => {
   it('captures by default and accepts an option terminator', () => {
@@ -28,6 +34,13 @@ describe('parseCaptureArguments', () => {
 });
 
 describe('cover capture contract', () => {
+  it('uses a complete snapshot and preserves the displayed project order', () => {
+    const rows = coverRows();
+    expect(rows.map(row => row.name)).toEqual(projectListings.map(item => snapshot[item.repository].name));
+    expect(rows[0].prefix).toContain(snapshot[projectListings[0].repository].value);
+    expect(() => coverRows({})).toThrow(/refresh-project-cache/);
+  });
+
   it('uses the canonical viewport and stable media preferences', () => {
     expect(CAPTURE_VIEWPORT).toEqual({ width: 1440, height: 1000 });
     expect(CAPTURE_CONTEXT).toEqual({
